@@ -1,0 +1,20 @@
+# 가상환경
+.venv/
+venv/
+venv1/
+
+# PyCharm
+.idea/
+
+# Python 임시 파일
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 대용량 모델
+model/
+shape_predictor_68_face_landmarks.dat
+
+# Python 3.12용 설치 파일
+*dlib*cp312*.whl

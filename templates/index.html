@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>MODI+ Car Control Center</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 { color: #333; }
+        
+        /* 모드 전환 탭 스타일 */
+        #tabContainer {
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background-color: #ddd;
+            color: #555;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .tab-btn.active {
+            background-color: #007bff;
+            color: white;
+        }
+
+        /* 모드별 패널 숨김/표시 처리 */
+        .panel {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .panel.active {
+            display: block;
+        }
+
+        /* 센서 상태 표시 스타일 */
+        #sensorStatus {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .sensor-box {
+            text-align: center;
+        }
+        .sensor {
+            width: 40px;
+            height: 40px;
+            background-color: green;
+            border-radius: 50%;
+            margin: 5px auto 0 auto;
+            border: 2px solid #333;
+        }
+
+        /* UI 컨트롤 버튼 스타일 */
+        #controlContainer button {
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #6c757d;
+            color: white;
+        }
+        #controlContainer button:hover { background-color: #5a6268; }
+        .row { display: flex; justify-content: center; }
+        #middleRow { display: flex; justify-content: center; gap: 10px; }
+        
+        #statusText {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>MODI+ Car Control Center</h1>
+
+    <!-- 탭 메뉴 -->
+    <div id="tabContainer">
+        <button class="tab-btn active" onclick="switchTab('auto')">AUTO 모드</button>
+        <button class="tab-btn" onclick="switchTab('manual')">MANUAL 모드</button>
+        <button class="tab-btn" onclick="switchTab('ui')">UI CONTROL 모드</button>
+    </div>
+
+    <!-- 1. AUTO 모드 패널 -->
+    <div id="autoPanel" class="panel active">
+        <h2>🤖 자율 주행 모드</h2>
+        <p>센서를 이용해 스스로 장애물을 피하며 주행합니다.</p>
+    </div>
+
+    <!-- 2. MANUAL 모드 패널 -->
+    <div id="manualPanel" class="panel">
+        <h2>🖐️ 수동 제어 (제스처 & 음성)</h2>
+        <p>웹캠 손동작 또는 마이크 음성으로 조종합니다.</p>
+    </div>
+
+    <!-- 3. UI CONTROL 모드 패널 (질문자님이 만드신 버튼 UI) -->
+    <div id="uiPanel" class="panel">
+        <h2>🕹️ 웹 UI 컨트롤</h2>
+        <div id="sensorStatus">
+            <div class="sensor-box">L<div class="sensor" id="leftSensor"></div></div>
+            <div class="sensor-box">C<div class="sensor" id="centerSensor"></div></div>
+            <div class="sensor-box">R<div class="sensor" id="rightSensor"></div></div>
+        </div>
+        
+        <div id="controlContainer">
+            <div class="row">
+                <button onmouseup="sendCommand('stop')" onmousedown="sendCommand('forward')">Forward</button>
+            </div>
+            <div id="middleRow">
+                <button onmouseup="sendCommand('stop')" onmousedown="sendCommand('left')">Left</button>
+                <button onclick="sendCommand('stop')" style="background-color: #dc3545;">Stop</button>
+                <button onmouseup="sendCommand('stop')" onmousedown="sendCommand('right')">Right</button>
+            </div>
+            <div class="row">
+                <button onmouseup="sendCommand('stop')" onmousedown="sendCommand('backward')">Backward</button>
+            </div>
+        </div>
+        <div id="statusText">Status: 000</div>
+    </div>
+
+    <!-- 자바스크립트 파일 연결 -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
